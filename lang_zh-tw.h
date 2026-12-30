@@ -23,7 +23,7 @@
 	L"開啟一些動態相片"
 ,
 /* SKIP_LONG_PATH */
-	L"已忽略太長的路徑：\r\n%s%s%s"
+	L"已忽略太長的路徑：\r\n%ls%ls%ls"
 ,
 /* ERROR_TITLEBAR */
 	L"發生錯誤"
@@ -50,13 +50,13 @@
 	L"_original"
 ,
 /* ERROR_OUT_OF_MEMORY */
-	L"記憶體定位錯誤，無法讀取 %ld bytes 上的 %s 檔案，有可能電腦的RAM不足。"
+	L"記憶體定位錯誤，無法讀取 %ld bytes 上的 %ls 檔案，有可能電腦的RAM不足。"
 ,
 /* SKIP_READ_ERROR */
-	L"由於讀取錯誤，已跳過處理：\r\n%s"
+	L"由於讀取錯誤，已跳過處理：\r\n%ls"
 ,
 /* SKIP_WRITE_ERROR */
-	L"無法寫入 %s 可能目的地已滿或是為唯讀。"
+	L"無法寫入 %ls 可能目的地已滿或是為唯讀。"
 ,
 /* SUCCESS_MSG */
 	L"動態相片轉存結果：\r\n    有 %d 張照片輸出成功！\r\n    有 %d 個影片輸出成功！"

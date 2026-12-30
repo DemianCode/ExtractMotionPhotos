@@ -23,7 +23,7 @@
 	L"Open some Samsung Motion Photos"
 ,
 /* SKIP_LONG_PATH */
-	L"Skipping too-long path:\r\n%s%s%s"
+	L"Skipping too-long path:\r\n%ls%ls%ls"
 ,
 /* ERROR_TITLEBAR */
 	L"Error"
@@ -50,13 +50,13 @@
 	L"_original"
 ,
 /* ERROR_OUT_OF_MEMORY */
-	L"Can't allocate RAM to read %ld bytes from %s"
+	L"Can't allocate RAM to read %ld bytes from %ls"
 ,
 /* SKIP_READ_ERROR */
-	L"Skipping due to read error:\r\n%s"
+	L"Skipping due to read error:\r\n%ls"
 ,
 /* SKIP_WRITE_ERROR */
-	L"Can't write to %s"
+	L"Can't write to %ls"
 ,
 /* SUCCESS_MSG */
 	L"Finished extracting Motion Photos\r\n    Photos extracted: %d\r\n    Videos extracted: %d"

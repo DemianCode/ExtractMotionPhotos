@@ -1,0 +1,55 @@
+name: Build
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check that the tag matches the version in res.rc
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: grep -F "\"ProductVersion\", \"${GITHUB_REF_NAME#v}\"" res.rc
+      - name: Build
+        run: mingw32-make
+      - name: Test
+        run: tests/smoke.sh ExtractMotionPhotos.exe
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ExtractMotionPhotos
+          path: ExtractMotionPhotos.exe
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: ExtractMotionPhotos
+      - name: Attach the exe to the release
+        run: |
+          # The release already exists if the tag was made from GitHub's release page
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" ExtractMotionPhotos.exe --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" ExtractMotionPhotos.exe --verify-tag --generate-notes
+          fi
