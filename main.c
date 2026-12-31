@@ -20,7 +20,7 @@
 int msgLvl = 2;
 #define ALERT(msg, title, flags) do { \
 	if(msgLvl == 2) MessageBoxW(NULL, (msg), (title), (flags)); \
-	else if(msgLvl == 1) wprintf(L"%s\r\n", (msg)); \
+	else if(msgLvl == 1) wprintf(L"%ls\r\n", (msg)); \
 } while(0)
 
 //Show usage info
@@ -37,11 +37,11 @@ void ShowWin32Error(LPCWSTR message, DWORD errcode) {
 			NULL,	//lpSource
 			errcode,	//dwMessageId
 			0,	//dwLanguageId
-			errstr,	//lpBuffer
+			(LPWSTR)&errstr,	//lpBuffer (with ALLOCATE_BUFFER, this is where the pointer gets stored)
 			0,	//nSize
 			NULL	//Arguments
 			);
-	swprintf(msgBuf, sizeof(msgBuf)/sizeof(WCHAR), L"%s\r\n%s", message, errstr);
+	swprintf(msgBuf, sizeof(msgBuf)/sizeof(WCHAR), L"%ls\r\n%ls", message, errstr ? errstr : L"");
 	LocalFree(errstr); errstr = NULL;
 	ALERT(msgBuf, TR(ERROR_TITLEBAR), MB_OK|MB_ICONERROR);
 }

@@ -1,6 +1,9 @@
 # ExtractMotionPhotos
 Extract Motion Photos created by Samsung phones to mp4 videos and plain jpg photos
 
+## Download
+Get `ExtractMotionPhotos.exe` from this repository's [Releases page](../../releases). It is a single 64-bit exe with nothing to install. It isn't code-signed, so Windows SmartScreen may warn you the first time you run it.
+
 ## Usage of Program
 This program accepts input files in three different ways:
 
@@ -33,6 +36,13 @@ Samsung motion photos are simply a complete JPEG image followed by a 16-byte mar
 This program simply searches for the first instance of the `MotionPhoto_Data` marker and splits the file around it.
 
 *(Note: This could potentially result in invalid photo and video files if the JPEG half of the original file happens to contain this string. You could construct a valid motion photo that will be split incorrectly, or a plain JPEG that will incorrectly be detected as a motion photo, by putting "MotionPhoto_Data" in the JPEG comment field. It would be more correct to parse the JPEG data and only accept the marker if it appears directly after the end of the image data. However, the program is intended to parse photos taken with a phone, which will never put that string in the comment; and the chances of the string appearing randomly in the JPEG image stream are unbelievably tiny, so this naive implementation should be sufficient.)*
+
+## Building
+Run `make` with MinGW-w64 on Windows, or cross-compile on Linux:
+
+    make CC=x86_64-w64-mingw32-gcc LD=x86_64-w64-mingw32-gcc WINDRES=x86_64-w64-mingw32-windres
+
+To publish a release, update the version in `res.rc`, then push a tag such as `v2.2.1` (or create a release with a new tag on GitHub). GitHub Actions builds the exe, tests it, and attaches it to the release.
 
 ## Credit
 This method of splitting motion photos was first published by XDA user [goofwear](http://forum.xda-developers.com/member.php?u=2489239) in [this thread](https://forum.xda-developers.com/android/software/samsung-motion-photo-extractor-t3339997). This project does the same, just in a single exe that doesn't require the user to do things to extract each photo.
